@@ -1,0 +1,179 @@
+{
+  "info": {
+    "name": "AI Contacts SaaS API",
+    "_postman_id": "2b0f9a52-6f2c-4a67-bd2f-7b7c5d9a2b1a",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "token", "value": "" },
+    { "key": "contactId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"password123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"jane@example.com\",\n  \"password\": \"password123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Me",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/auth/me", "host": ["{{baseUrl}}"], "path": ["api", "auth", "me"] }
+      }
+    },
+    {
+      "name": "List contacts",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/api/contacts?search=&page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["api", "contacts"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "10" }] }
+      }
+    },
+    {
+      "name": "Create contact",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/contacts", "host": ["{{baseUrl}}"], "path": ["api", "contacts"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Acme Corp\",\n  \"email\": \"billing@acme.com\",\n  \"phone\": \"+1 555 123 4567\",\n  \"tags\": [\"client\"],\n  \"notes\": \"Follow-up needed for invoice payment. Urgent.\",\n  \"lastContacted\": \"2026-03-01T00:00:00.000Z\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Analyze contact notes (AI)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/ai/analyze-contact", "host": ["{{baseUrl}}"], "path": ["api", "ai", "analyze-contact"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"billing@acme.com\",\n  \"notes\": \"Follow-up needed for invoice payment. Urgent. Need contract review next steps.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Set reminder",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/contacts/{{contactId}}/reminder", "host": ["{{baseUrl}}"], "path": ["api", "contacts", "{{contactId}}", "reminder"] },
+        "body": { "mode": "raw", "raw": "{ \"remindAt\": \"2026-03-26T15:00:00.000Z\" }" }
+      }
+    },
+    {
+      "name": "Reminders today",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/api/reminders/today", "host": ["{{baseUrl}}"], "path": ["api", "reminders", "today"] }
+      }
+    },
+    {
+      "name": "Insights",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/api/contacts/insights", "host": ["{{baseUrl}}"], "path": ["api", "contacts", "insights"] }
+      }
+    },
+    {
+      "name": "Top priority",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/api/contacts/top-priority", "host": ["{{baseUrl}}"], "path": ["api", "contacts", "top-priority"] }
+      }
+    },
+    {
+      "name": "Stale contacts",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/api/contacts/stale", "host": ["{{baseUrl}}"], "path": ["api", "contacts", "stale"] }
+      }
+    },
+    {
+      "name": "Shared contacts",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/api/contacts/shared", "host": ["{{baseUrl}}"], "path": ["api", "contacts", "shared"] }
+      }
+    },
+    {
+      "name": "Get contact by id",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/api/contacts/{{contactId}}", "host": ["{{baseUrl}}"], "path": ["api", "contacts", "{{contactId}}"] }
+      }
+    },
+    {
+      "name": "Update contact",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/contacts/{{contactId}}", "host": ["{{baseUrl}}"], "path": ["api", "contacts", "{{contactId}}"] },
+        "body": { "mode": "raw", "raw": "{\n  \"notes\": \"Updated notes. Follow-up needed.\",\n  \"tags\": [\"follow-up\"]\n}" }
+      }
+    },
+    {
+      "name": "Delete contact",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/api/contacts/{{contactId}}", "host": ["{{baseUrl}}"], "path": ["api", "contacts", "{{contactId}}"] }
+      }
+    },
+    {
+      "name": "Share contact",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/contacts/{{contactId}}/share", "host": ["{{baseUrl}}"], "path": ["api", "contacts", "{{contactId}}", "share"] },
+        "body": { "mode": "raw", "raw": "{\n  \"userId\": \"<share_user_id>\",\n  \"permission\": \"read\"\n}" }
+      }
+    }
+  ]
+}
+
